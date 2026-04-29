@@ -1,0 +1,6 @@
+{
+  "name": "Decodificador Perispiritual - Projeto André Luiz",
+  "description": "Ferramenta técnica para processamento de dados biométricos e EMF, identificando assinaturas energéticas e conexões perispirituais.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
