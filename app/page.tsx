@@ -32,6 +32,7 @@ import {
   ResponsiveContainer 
 } from 'recharts';
 
+import { GoogleGenAI } from "@google/genai";
 import { ChakraType, ConnectionType, SensorReading, AnalysisResult } from '@/lib/perispiritual-types';
 import { analyzeReadings } from '@/lib/perispiritual-logic';
 import { CHAKRA_INFO } from '@/lib/chakra-data';
@@ -187,7 +188,6 @@ export default function DecodificadorPage() {
     setAiReport(null);
 
     try {
-      const { GoogleGenAI } = await import("@google/genai");
       const ai = new GoogleGenAI({ apiKey: process.env.NEXT_PUBLIC_GEMINI_API_KEY });
       
       const chakraInfo = CHAKRA_INFO[activeChakra];
@@ -235,7 +235,7 @@ export default function DecodificadorPage() {
       7. **Terapêutica Recomendada** (Ações de reequilíbrio).`;
 
       const response = await ai.models.generateContent({
-        model: "gemini-1.5-flash",
+        model: "gemini-3-flash-preview",
         contents: prompt,
         config: {
           systemInstruction: "Seu nome é 'Decodificador v5.0'. Você é uma IA de suporte que integra medicina espiritual de André Luiz com as mais recentes descobertas da neurociência (bancos de dados de centros renomados). Sua voz é solene, técnica e acadêmica, focada no nexo entre espírito e matéria.",
